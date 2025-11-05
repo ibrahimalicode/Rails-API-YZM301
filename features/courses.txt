@@ -1,0 +1,13 @@
+Feature: Courses API
+  As a frontend client
+  I want to fetch courses
+  So that I can display them in the dashboard
+
+  Scenario: Get courses returns a list
+    Given the following courses exist:
+      | title             | description               |
+      | Ruby on Rails     | Learn Rails from scratch |
+      | JavaScript Basics | Intro to JS              |
+    When I request GET /api/v1/courses
+    Then the response status should be 200
+    And the response should contain "Ruby on Rails"

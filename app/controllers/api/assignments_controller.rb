@@ -22,6 +22,13 @@ class Api::AssignmentsController < ApplicationController
     render json: assignment
   end
 
+  # DELETE /api/assignments/:id or /api/courses/:course_id/assignments/:id
+  def destroy
+    assignment = Assignment.find(params[:id])
+    assignment.destroy
+    head :no_content
+  end
+
   private
 
   def assignment_params

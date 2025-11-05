@@ -22,6 +22,13 @@ class Api::LessonsController < ApplicationController
     render json: lesson
   end
 
+  # DELETE /api/lessons/:id or /api/courses/:course_id/lessons/:id
+  def destroy
+    lesson = Lesson.find(params[:id])
+    lesson.destroy
+    head :no_content
+  end
+
   private
 
   def lesson_params

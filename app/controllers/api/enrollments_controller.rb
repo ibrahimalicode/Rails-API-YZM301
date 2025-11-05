@@ -22,6 +22,13 @@ class Api::EnrollmentsController < ApplicationController
     render json: enrollment
   end
 
+  # DELETE /api/enrollments/:id
+  def destroy
+    enrollment = Enrollment.find(params[:id])
+    enrollment.destroy
+    head :no_content
+  end
+
   private
 
   def enrollment_params
